@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mengenal Teknologi Informasi Digital | Parents Teaching Day SD Alam Asahan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <main class="stage">
+    <div class="deck-viewport" id="deck">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide bg-cream active" data-title="Pembukaan">
+        <div class="bubble b1" style="background: var(--green-bright);"></div>
+        <div class="bubble b2" style="background: var(--yellow);"></div>
+        <div class="bubble b3" style="background: var(--blue);"></div>
+        <div class="slide-content">
+          <div class="grid-2">
+            <div class="stack">
+              <div class="badge anim-item d1" style="background: var(--green-dark);">PARENTS TEACHING DAY • SD ALAM ASAHAN</div>
+              <div class="badge anim-item d1" style="background: var(--yellow); color: var(--text-dark);">Spesial Hari Ayah 2026</div>
+              <h1 class="cover-title anim-item d2">Mengenal Teknologi Informasi Digital Kini &amp; Mendatang!</h1>
+              <div class="speaker-card anim-item d3">
+                <div style="font-family: var(--font-head); color: var(--orange); font-size: clamp(14px,1.3vw,18px);">Bersama:</div>
+                <div class="speaker-name">Ayah Akmal Nasution, M.Kom</div>
+                <div style="font-size: clamp(13px,1.35vw,19px); font-weight: 700; color: var(--text-muted);">
+                  Dosen Universitas Royal • Ayah Kak Ceisya
+                </div>
+              </div>
+            </div>
+            <div class="img-frame anim-item d2" style="border-color: var(--green-bright);">
+              <img src="assets/images/hero_cover.jpg" alt="Ilustrasi Ayah Akmal dan Anak-anak SD Alam Asahan" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: APA ITU DOSEN? (INTERAKTIF GURU VS DOSEN + HIERARKI) -->
+      <section class="slide bg-blue" data-title="Apa Itu Profesi Dosen?">
+        <div class="bubble b1" style="background: var(--blue);"></div>
+        <div class="bubble b2" style="background: var(--yellow);"></div>
+        <div class="bubble b3" style="background: var(--green-bright);"></div>
+        <div class="slide-content">
+          <div class="slide-header anim-item d1">
+            <div class="badge" style="background: var(--blue);">KENALAN YUK! • KLIK KARTUNYA</div>
+            <h2 class="slide-title" style="color: var(--blue-dark);">Apa Sih Profesi &ldquo;DOSEN&rdquo; Itu?</h2>
+          </div>
+          <div class="grid-2-wide-right">
+            <div class="stack">
+              <div class="click-hint anim-item d1">Klik kartu untuk melihat siapa yang mengajar!</div>
+              <div class="card border-green role-card is-selected anim-item d2" id="role-card-guru" onclick="selectEduRole('guru')">
+                <h3 style="color: var(--green-dark);">1. Bapak / Ibu GURU (Miss)</h3>
+                <p>Mengajar adik-adik di sekolah dari <strong>SD, SMP, sampai SMA!</strong></p>
+              </div>
+              <div class="card fill-yellow border-orange role-card anim-item d3" id="role-card-dosen" onclick="selectEduRole('dosen')">
+                <h3 style="color: var(--orange);">2. DOSEN (Seperti Ayah Akmal!)</h3>
+                <p><strong>Guru di sekolahnya kakak-kakak MAHASISWA di Kampus!</strong> Membantu kakak-kakak menjadi ahli!</p>
+              </div>
+            </div>
+
+            <div class="edu-panel anim-item d2">
+              <div class="edu-visual-box" id="edu-visual-box">
+                <img id="edu-role-img" src="assets/images/guru_sd.jpg" alt="Ilustrasi Guru SD" />
+                <div class="edu-caption" id="edu-role-caption">
+                  Ibu / Bapak Guru mengajar dari SD, SMP, hingga SMA!
+                </div>
+              </div>
+
+              <div>
+                <div class="ladder-banner" id="ladder-banner">
+                  <span class="ladder-icon" id="ladder-icon">&#127979;</span>
+                  <div class="ladder-title" id="ladder-title">Sekarang adik-adik di SD (Kelas 2) belajar bersama GURU!</div>
+                </div>
+                <div class="ladder-grid">
+                  <div class="ladder-step s-sd lit-guru" id="step-sd">
+                    <span class="pin-here">KAMU DI SINI! (Kelas 2)</span>
+                    <div class="step-emoji">&#127890;</div>
+                    <div class="ladder-level">SD</div>
+                    <div class="ladder-age">Kelas 1 – 6</div>
+                    <div class="ladder-role" style="background: var(--green-bright);">GURU</div>
+                  </div>
+                  <div class="ladder-step s-smp lit-guru" id="step-smp">
+                    <div class="step-emoji">&#128218;</div>
+                    <div class="ladder-level">SMP</div>
+                    <div class="ladder-age">Kelas 7 – 9</div>
+                    <div class="ladder-role" style="background: var(--green-bright);">GURU</div>
+                  </div>
+                  <div class="ladder-step s-sma lit-guru" id="step-sma">
+                    <div class="step-emoji">&#128161;</div>
+                    <div class="ladder-level">SMA</div>
+                    <div class="ladder-age">Kelas 10 – 12</div>
+                    <div class="ladder-role" style="background: var(--green-bright);">GURU</div>
+                  </div>
+                  <div class="ladder-step s-kampus" id="step-kampus">
+                    <span class="pin-future" id="pin-future" style="display:none;">KETEMU DOSEN!</span>
+                    <div class="step-emoji">&#127891;</div>
+                    <div class="ladder-level">KAMPUS</div>
+                    <div class="ladder-age">~10 Tahun Lagi</div>
+                    <div class="ladder-role" style="background: var(--orange);">DOSEN</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: DOSEN PUNYA KEAHLIAN KHUSUS -->
+      <section class="slide bg-cream" data-title="Dosen Punya Ilmu Spesial">
+        <div class="bubble b1" style="background: var(--orange);"></div>
+        <div class="bubble b2" style="background: var(--purple);"></div>
+        <div class="bubble b3" style="background: var(--green-bright);"></div>
+        <div class="slide-content">
+          <div class="slide-header anim-item d1">
+            <div class="badge" style="background: var(--orange);">KEAHLIAN KHUSUS</div>
+            <h2 class="slide-title">Setiap Dosen Punya Ilmu Spesial!</h2>
+            <p class="sub-lead">Sama seperti Dokter: ada Dokter Gigi, Dokter Anak... Dosen juga begitu!</p>
+          </div>
+          <div class="grid-3">
+            <div class="card fill-green border-green spec-card anim-item d2" onclick="toggleSpecMotion(this, 'kesehatan')">
+              <div class="spec-img-box">
+                <img src="assets/images/dosen_kesehatan.jpg" alt="Ilustrasi Dosen Kesehatan" />
+                <video src="assets/videos/dosen_kesehatan.mp4" poster="assets/images/dosen_kesehatan.jpg" loop playsinline preload="metadata"></video>
+                <span class="spec-play-tag">&#9654; Putar Video</span>
+              </div>
+              <div>
+                <h3 style="color: var(--green-dark);">Dosen Kesehatan</h3>
+                <p>Mengajar ilmu merawat tubuh &amp; mengobati orang sakit.</p>
+              </div>
+            </div>
+            <div class="card fill-purple border-purple spec-card anim-item d3" onclick="toggleSpecMotion(this, 'arsitek')">
+              <div class="spec-img-box">
+                <img src="assets/images/dosen_arsitek.jpg" alt="Ilustrasi Dosen Arsitek" />
+                <video src="assets/videos/dosen_arsitek.mp4" poster="assets/images/dosen_arsitek.jpg" loop playsinline preload="metadata"></video>
+                <span class="spec-play-tag">&#9654; Putar Video</span>
+              </div>
+              <div>
+                <h3 style="color: var(--purple);">Dosen Arsitek</h3>
+                <p>Mengajar ilmu menggambar rumah &amp; gedung tinggi.</p>
+              </div>
+            </div>
+            <div class="card fill-yellow border-orange spec-card anim-item d4" onclick="toggleSpecMotion(this, 'komputer')">
+              <div class="spec-img-box">
+                <img src="assets/images/dosen_komputer.jpg" alt="Ilustrasi Dosen Komputer" />
+                <video src="assets/videos/dosen_komputer.mp4" poster="assets/images/dosen_komputer.jpg" loop playsinline preload="metadata"></video>
+                <span class="spec-play-tag">&#9654; Putar Video</span>
+              </div>
+              <div>
+                <h3 style="color: var(--orange);">Dosen KOMPUTER!</h3>
+                <p>Mengajar ilmu Teknologi &amp; Digital!</p>
+              </div>
+              <span class="spec-pill">Ini Tugas Ayah Akmal!</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: APA ITU KOMPUTER? -->
+      <section class="slide bg-green" data-title="Apa Itu Komputer?">
+        <div class="bubble b1" style="background: var(--green-bright);"></div>
+        <div class="bubble b2" style="background: var(--blue);"></div>
+        <div class="bubble b3" style="background: var(--yellow);"></div>
+        <div class="slide-content">
+          <div class="slide-header anim-item d1">
+            <div class="badge" style="background: var(--green-bright);">DASAR TEKNOLOGI • KLIK KARTUNYA</div>
+            <h2 class="slide-title" style="color: var(--green-dark);">Apa Itu Komputer? Si Mesin Pintar!</h2>
+          </div>
+          <div class="grid-2">
+            <div class="comp-stage anim-item d2" id="comp-stage">
+              <div class="comp-stage-media" id="comp-stage-media">
+                <img src="assets/images/komputer_pintar.jpg" alt="Komputer pintar ramah anak" />
+              </div>
+              <div class="comp-caption-bar" id="comp-caption">
+                Klik salah satu kartu di kanan untuk melihat bagiannya!
+              </div>
+            </div>
+            <div class="stack">
+              <div class="card fill-blue border-blue comp-card anim-item d1" id="comp-card-input" onclick="selectCompPart('input')">
+                <h3>1. MATA &amp; TELINGA (Input)</h3>
+                <p>Keyboard, Mouse, &amp; Kamera untuk menerima perintah kita!</p>
+              </div>
+              <div class="card fill-yellow border-yellow comp-card anim-item d2" id="comp-card-cpu" onclick="selectCompPart('cpu')">
+                <h3>2. OTAK SUPER CEPAT (CPU)</h3>
+                <p>Berpikir &amp; menghitung jutaan hal dalam 1 detik!</p>
+              </div>
+              <div class="card fill-orange border-orange comp-card anim-item d3" id="comp-card-monitor" onclick="selectCompPart('monitor')">
+                <h3>3. WAJAH (Layar Monitor)</h3>
+                <p>Menampilkan gambar, video, dan warna-warni seru!</p>
+              </div>
+              <div class="card fill-purple border-purple comp-card anim-item d4" id="comp-card-speaker" onclick="selectCompPart('speaker')">
+                <h3>4. SUARA (Speaker)</h3>
+                <p>Memutar musik, suara cerita, dan suara teman saat video call!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: BENTUK KOMPUTER + LIVE POLLING 1 -->
+      <section class="slide bg-cream" data-title="Live Polling: Alat Digital">
+        <div class="bubble b1" style="background: var(--blue);"></div>
+        <div class="bubble b2" style="background: var(--orange);"></div>
+        <div class="bubble b3" style="background: var(--yellow);"></div>
+        <div class="slide-content">
+          <div class="slide-header anim-item d1">
+            <div class="badge" style="background: var(--blue);">KOMPUTER DI SEKITAR KITA • LIVE POLLING</div>
+            <h2 class="slide-title" style="color: var(--blue-dark);">Komputer Ada Banyak Bentuknya!</h2>
+          </div>
+          <div class="grid-2-wide-right">
+            <div class="stack">
+              <div class="card fill-blue border-blue dev-card anim-item d1">
+                <div class="dev-thumb" aria-hidden="true">
+                  <!-- PC Desktop -->
+                  <svg viewBox="0 0 80 80" width="100%" height="100%">
+                    <rect x="6" y="12" width="46" height="34" rx="6" fill="#0ea5e9" stroke="#0369a1" stroke-width="3"/>
+                    <rect x="11" y="17" width="36" height="24" rx="3" fill="#e0f2fe"/>
+                    <circle cx="24" cy="27" r="2.5" fill="#0369a1"/><circle cx="34" cy="27" r="2.5" fill="#0369a1"/>
+                    <path d="M24 33 Q29 37 34 33" fill="none" stroke="#0369a1" stroke-width="2.5" stroke-linecap="round"/>
+                    <rect x="25" y="46" width="8" height="8" fill="#64748b"/>
+                    <rect x="17" y="54" width="24" height="5" rx="2.5" fill="#475569"/>
+                    <rect x="56" y="16" width="18" height="43" rx="4" fill="#334155" stroke="#1e293b" stroke-width="2.5"/>
+                    <circle cx="65" cy="25" r="3" fill="#22c55e"/>
+                    <rect x="60" y="34" width="10" height="3" rx="1.5" fill="#94a3b8"/>
+                    <rect x="10" y="63" width="38" height="7" rx="3" fill="#94a3b8"/>
+                    <circle cx="55" cy="66" r="4.5" fill="#f97316"/>
+                  </svg>
+                </div>
+                <div class="dev-info">
+                  <h3>Komputer Meja (PC)</h3>
+                  <p>Besar &amp; kuat di meja belajar</p>
+                </div>
+              </div>
+
+              <div class="card fill-green border-green dev-card anim-item d2">
+                <div class="dev-thumb" aria-hidden="true">
+                  <!-- Laptop -->
+                  <svg viewBox="0 0 80 80" width="100%" height="100%">
+                    <rect x="14" y="14" width="52" height="35" rx="6" fill="#22a956" stroke="#146c38" stroke-width="3"/>
+                    <rect x="19" y="19" width="42" height="25" rx="3" fill="#dcfce7"/>
+                    <circle cx="33" cy="29" r="2.5" fill="#146c38"/><circle cx="47" cy="29" r="2.5" fill="#146c38"/>
+                    <path d="M34 36 Q40 40 46 36" fill="none" stroke="#146c38" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M8 50 L72 50 L76 62 Q76 66 71 66 L9 66 Q4 66 4 62 Z" fill="#64748b" stroke="#334155" stroke-width="2.5"/>
+                    <rect x="33" y="57" width="14" height="5" rx="2" fill="#cbd5e1"/>
+                  </svg>
+                </div>
+                <div class="dev-info">
+                  <h3>Laptop</h3>
+                  <p>Bisa dilipat &amp; dibawa ke mana saja</p>
+                </div>
+              </div>
+
+              <div class="card fill-yellow border-yellow dev-card anim-item d3">
+                <div class="dev-thumb" aria-hidden="true">
+                  <!-- Smartphone & Tablet -->
+                  <svg viewBox="0 0 80 80" width="100%" height="100%">
+                    <rect x="8" y="12" width="38" height="54" rx="7" fill="#ffb800" stroke="#d97706" stroke-width="3"/>
+                    <rect x="13" y="18" width="28" height="40" rx="3" fill="#fef9c3"/>
+                    <circle cx="27" cy="62" r="2.2" fill="#fff"/>
+                    <rect x="42" y="24" width="28" height="46" rx="7" fill="#3b82f6" stroke="#1d4ed8" stroke-width="3"/>
+                    <rect x="46" y="30" width="20" height="32" rx="3" fill="#dbeafe"/>
+                    <circle cx="52" cy="43" r="2" fill="#1d4ed8"/><circle cx="60" cy="43" r="2" fill="#1d4ed8"/>
+                    <path d="M52 49 Q56 53 60 49" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="56" cy="66" r="1.8" fill="#fff"/>
+                  </svg>
+                </div>
+                <div class="dev-info">
+                  <h3>HP Pintar &amp; Tablet</h3>
+                  <p>Komputer mini di genggaman tangan</p>
+                </div>
+              </div>
+
+              <div class="card fill-orange border-orange dev-card anim-item d4">
+                <div class="dev-thumb" aria-hidden="true">
+                  <!-- Smartwatch -->
+                  <svg viewBox="0 0 80 80" width="100%" height="100%">
+                    <rect x="29" y="6" width="22" height="16" rx="4" fill="#fb923c" stroke="#ea580c" stroke-width="2.5"/>
+                    <rect x="29" y="58" width="22" height="16" rx="4" fill="#fb923c" stroke="#ea580c" stroke-width="2.5"/>
+                    <rect x="18" y="18" width="44" height="44" rx="13" fill="#f97316" stroke="#c2410c" stroke-width="3"/>
+                    <rect x="24" y="24" width="32" height="32" rx="8" fill="#1e293b"/>
+                    <text x="40" y="42" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="#38bdf8">09:00</text>
+                    <path d="M35 49 Q40 52 45 49" fill="none" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round"/>
+                    <rect x="62" y="34" width="5" height="12" rx="2" fill="#94a3b8"/>
+                  </svg>
+                </div>
+                <div class="dev-info">
+                  <h3>Jam Pintar (Smartwatch)</h3>
+                  <p>Komputer mungil di pergelangan tangan</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="poll-panel anim-item d2">
+              <div class="poll-header">
+                <h3>Polling Kelas: Mana yang Ada di Rumah?</h3>
+                <div class="poll-actions">
+                  <button class="btn-mini" onclick="resetPoll('poll1')">Reset 0</button>
+                  <button class="btn-mini accent" onclick="samplePoll('poll1')">Contoh</button>
+                </div>
+              </div>
+              <div id="poll1-container" class="stack" style="gap: 1.4vh;"></div>
+              <p style="font-size: clamp(11px,1.1vw,15px); color: var(--text-muted); font-weight:700;">
+                Klik tombol <strong>+</strong> atau ketik angka langsung sesuai jumlah anak yang angkat tangan!
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: INTERNET & CLOUD -->
+      <section class="slide bg-blue" data-title="Internet & Awan Pintar">
+        <div class="bubble b1" style="background: var(--blue);"></div>
+        <div class="bubble b2" style="background: var(--purple);"></div>
+        <div class="bubble b3" style="background: var(--yellow);"></div>
+        <div class="slide-content">
+          <div class="slide-header anim-item d1">
+            <div class="badge" style="background: var(--blue-dark);">TEKNOLOGI KINI • KLIK KARTU UNTUK VIDEO</div>
+            <h2 class="slide-title" style="color: var(--blue-dark);">Internet &amp; Awan Pintar (Cloud)</h2>
+          </div>
+          <div class="grid-2">
+            <div class="comp-stage anim-item d2" id="cloud-stage" style="border-color: var(--blue);">
+              <div class="comp-stage-media" id="cloud-stage-media">
+                <img src="assets/images/internet_cloud.jpg" alt="Anak-anak terhubung ke awan digital" />
+              </div>
+              <div class="comp-caption-bar" id="cloud-caption" style="background: var(--blue-light); border-color: var(--blue); color: var(--blue-dark);">
+                Klik salah satu kartu di kanan untuk memutar video penjelas!
+              </div>
+            </div>
+            <div class="stack">
+              <div class="card border-blue cloud-card anim-item d2" id="cloud-card-internet" onclick="toggleCloudVideo('internet')">
+                <h3 style="color: var(--blue-dark);">Internet = Jalan Tol Informasi!</h3>
+                <p>Menghubungkan komputer di seluruh dunia! Bisa Video Call Nenek &amp; kirim pesan secepat kilat!</p>
+                <span class="cloud-play-pill">&#9654; Putar Video Internet</span>
+              </div>
+              <div class="card fill-purple border-purple cloud-card anim-item d3" id="cloud-card-cloud" onclick="toggleCloudVideo('cloud')">
+                <h3 style="color: var(--purple);">Cloud = Awan Penyimpan Data!</h3>
+                <p>Seperti tas sekolah ajaib di awan! Foto, video, &amp; buku cerita tersimpan aman dan bisa dibuka kapan saja.</p>
+                <span class="cloud-play-pill" style="background: var(--purple);">&#9654; Putar Video Cloud</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: CODING & GAME INTERAKTIF -->
+      <section class="slide bg-cream" data-title="Coding for Kids: Bantu Robot!">
+        <div class="bubble b1" style="background: var(--orange);"></div>
+        <div class="bubble b2" style="background: var(--green-bright);"></div>
+        <div class="bubble b3" style="background: var(--purple);"></div>
+        <div class="slide-content">
+          <div class="slide-header anim-item d1">
+            <div class="badge" style="background: var(--orange);">BERMAIN &amp; CODING • AYO SUSUN BLOK!</div>
+            <h2 class="slide-title">Coding: Susun Perintah Agar Robot Sampai ke Bintang!</h2>
+          </div>
+          <div class="coding-layout">
+            <div class="coding-panel anim-item d2">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.6vw; flex-wrap:wrap;">
+                <span style="font-family:var(--font-head); font-size:clamp(14px,1.4vw,20px); color:var(--orange);">
+                  1. Pilih Blok Perintah:
+                </span>
+                <div style="display:flex; gap:0.4vw;">
+                  <button class="btn-mini accent" id="lvl1-btn" onclick="setCodingLevel(1)">Level 1</button>
+                  <button class="btn-mini" id="lvl2-btn" onclick="setCodingLevel(2)">Level 2</button>
+                </div>
+              </div>
+
+              <div class="palette-grid">
+                <button class="cmd-btn" style="background: var(--blue);" onclick="addCodeBlock('up')">&#11014;&#65039; Atas</button>
+                <button class="cmd-btn" style="background: var(--purple);" onclick="addCodeBlock('down')">&#11015;&#65039; Bawah</button>
+                <button class="cmd-btn" style="background: var(--orange);" onclick="addCodeBlock('left')">&#11013;&#65039; Kiri</button>
+                <button class="cmd-btn" style="background: var(--green-bright);" onclick="addCodeBlock('right')">&#10145;&#65039; Kanan</button>
+              </div>
+
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-family:var(--font-head); font-size:clamp(13px,1.3vw,18px); color:var(--text-dark);">
+                  2. Susunan Blok Anak-Anak (<span id="code-count">0</span>):
+                </span>
+                <div style="display:flex; gap:0.4vw;">
+                  <button class="btn-mini" onclick="popCodeBlock()">&#8617; Hapus 1</button>
+                  <button class="btn-mini" onclick="clearCodeBlocks()">Reset Blok</button>
+                </div>
+              </div>
+
+              <div class="queue-box" id="code-queue"></div>
+
+              <div class="coding-actions">
+                <button class="btn-play-code" id="play-code-btn" onclick="runCodeBlocks()">&#9654;&#65039; PLAY! JALANKAN ROBOT</button>
+                <button class="btn-mini" style="padding:1.1vh 1.2vw; font-size:clamp(13px,1.2vw,16px);" onclick="resetRobotPos()">Ulang Posisi</button>
+              </div>
+            </div>
+
+            <div class="board-panel anim-item d3">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-family:var(--font-head); font-size:clamp(14px,1.4vw,20px); color:var(--green-dark);">
+                  Papan Tantangan Robot &#129302;
+                </span>
+                <span style="font-size:clamp(12px,1.1vw,15px); font-weight:700; color:var(--text-muted);">
+                  Hindari &#129704; menuju &#11088;!
+                </span>
+              </div>
+              <div class="maze-grid" id="maze-grid"></div>
+              <div class="code-status" id="code-status">
+                Susun blok arah di kiri, lalu tekan PLAY!
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: AI + GAME REKAM SUARA ROBOT -->
+      <section class="slide bg-purple" data-title="AI: Robot Peniru Suara">
+        <div class="bubble b1" style="background: var(--purple);"></div>
+        <div class="bubble b2" style="background: var(--blue);"></div>
+        <div class="bubble b3" style="background: var(--yellow);"></div>
+        <div class="slide-content">
+          <div class="slide-header anim-item d1">
+            <div class="badge" style="background: var(--purple);">TEKNOLOGI MASA DEPAN • COBA BICARA KE ROBOT!</div>
+            <h2 class="slide-title" style="color: var(--purple);">AI: Robot &amp; Komputer yang Bisa Belajar!</h2>
+          </div>
+          <div class="grid-2">
+            <div class="ai-stage anim-item d2" id="ai-stage">
+              <div class="ai-media-box">
+                <img src="assets/images/robot_ai.jpg" alt="Robot AI membantu anak belajar" />
+              </div>
+              <div class="ai-wave" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="comp-caption-bar" id="ai-status" style="background: var(--purple-light); border-color: var(--purple); color: var(--purple);">
+                Ayo rekam suaramu, nanti Robot AI menirukannya!
+              </div>
+            </div>
+
+            <div class="stack">
+              <div class="card border-purple anim-item d1">
+                <h3 style="color: var(--purple);">AI = Artificial Intelligence</h3>
+                <p>Komputer pintar yang bisa diajak mengobrol, belajar, &amp; meniru suara kita!</p>
+              </div>
+
+              <div class="card fill-blue border-blue anim-item d2">
+                <h3 style="color: var(--blue-dark);">Game 1: Robot Peniru Suara &#127908;</h3>
+                <p style="font-size: clamp(12px,1.2vw,16px);">Sapa robotnya lalu dengar suara robot menirukan kamu!</p>
+                <div class="ai-btn-row">
+                  <button class="ai-btn rec" id="ai-rec-btn" onclick="toggleAiRecord()">&#127908; Rekam Suara</button>
+                  <button class="ai-btn" id="ai-play-cute" style="background: var(--purple);" onclick="playAiMimic(1.45)" disabled>&#129302; Robot Imut</button>
+                  <button class="ai-btn" id="ai-play-giant" style="background: var(--orange);" onclick="playAiMimic(0.72)" disabled>&#129470; Robot Besar</button>
+                  <button class="ai-btn" id="ai-play-norm" style="background: var(--green-bright);" onclick="playAiMimic(1.0)" disabled>&#128266; Asli</button>
+                </div>
+              </div>
+
+              <div class="card fill-yellow border-yellow anim-item d3">
+                <h3 style="color: var(--orange);">Game 2: Sapa &amp; Tanya Robot &#128172;</h3>
+                <div class="ai-btn-row">
+                  <button class="ai-btn" style="background: var(--blue);" onclick="robotSpeak('Halo adik-adik hebat SD Alam Asahan! Aku adalah Robot A I!')">&#128075; Halo Robot!</button>
+                  <button class="ai-btn" style="background: var(--green-bright);" onclick="robotSpeak('Bip bup! Aku tidak makan nasi, aku makan listrik dan data!')">&#128267; Makan Apa?</button>
+                  <button class="ai-btn" style="background: var(--pink);" onclick="robotSpeak('Semua anak kelas dua SD Alam Asahan adalah anak hebat dan soleh!')">&#127775; Siapa Hebat?</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: VR & AR PORTAL -->
+      <section class="slide bg-blue" data-title="VR: Kacamata Ajaib">
+        <div class="bubble b1" style="background: var(--blue);"></div>
+        <div class="bubble b2" style="background: var(--green-bright);"></div>
+        <div class="bubble b3" style="background: var(--orange);"></div>
+        <div class="slide-content">
+          <div class="slide-header anim-item d1">
+            <div class="badge" style="background: var(--blue);">TEKNOLOGI MASA DEPAN • KLIK DUNIA VR!</div>
+            <h2 class="slide-title" style="color: var(--blue-dark);">VR: Kacamata Ajaib Jalan-Jalan ke Mana Saja!</h2>
+          </div>
+          <div class="grid-2">
+            <div class="stack">
+              <div class="card border-blue anim-item d1">
+                <h3 style="color: var(--blue-dark);">Apa Itu VR (Virtual Reality)?</h3>
+                <p>Memakai kacamata khusus yang membuat kita serasa masuk ke dalam dunia 3D yang nyata! <strong>Klik tujuan di bawah:</strong></p>
+              </div>
+              <div class="card fill-green border-green vr-card anim-item d2" id="vr-card-dino" onclick="enterVrWorld('dino')">
+                <h3>&#129430; Bertemu Dinosaurus di Hutan!</h3>
+                <span class="vr-badge" style="background: var(--green-bright);">Masuk VR</span>
+              </div>
+              <div class="card fill-purple border-purple vr-card anim-item d3" id="vr-card-space" onclick="enterVrWorld('space')">
+                <h3>&#129680; Terbang ke Planet Saturnus!</h3>
+                <span class="vr-badge" style="background: var(--purple);">Masuk VR</span>
+              </div>
+              <div class="card fill-orange border-orange vr-card anim-item d4" id="vr-card-ocean" onclick="enterVrWorld('ocean')">
+                <h3>&#128011; Menyelam Bersama Ikan Paus!</h3>
+                <span class="vr-badge" style="background: var(--orange);">Masuk VR</span>
+              </div>
+            </div>
+            <div class="comp-stage anim-item d2" id="vr-stage" style="border-color: var(--blue);">
+              <div class="comp-stage-media" id="vr-stage-media">
+                <img src="assets/images/vr_dunia.jpg" alt="Anak-anak memakai kacamata VR" />
+              </div>
+              <div class="comp-caption-bar" id="vr-caption" style="background: var(--blue-light); border-color: var(--blue); color: var(--blue-dark);">
+                Klik salah satu tujuan di kiri untuk memakai Kacamata VR!
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: LIVE POLLING 2 & ANJURAN WAKTU SEHAT -->
+      <section class="slide bg-cream" data-title="Live Polling: Teknologi Favorit">
+        <div class="bubble b1" style="background: var(--yellow);"></div>
+        <div class="bubble b2" style="background: var(--green-bright);"></div>
+        <div class="bubble b3" style="background: var(--pink);"></div>
+        <div class="slide-content">
+          <div class="slide-header anim-item d1">
+            <div class="badge" style="background: var(--orange);">AYO BERHITUNG &amp; MEMILIH! • LIVE POLLING</div>
+            <h2 class="slide-title">Teknologi Mana yang Paling Seru?</h2>
+          </div>
+          <div class="grid-2">
+            <div class="poll-panel anim-item d2" style="border-color: var(--green-bright);">
+              <div class="poll-header">
+                <h3 style="color: var(--green-dark);">Live Polling: Favorit Kelas 2!</h3>
+                <div class="poll-actions">
+                  <button class="btn-mini" onclick="resetPoll('poll2')">Reset 0</button>
+                  <button class="btn-mini accent" onclick="samplePoll('poll2')">Contoh</button>
+                </div>
+              </div>
+              <div class="col-chart" id="poll2-chart"></div>
+              <div id="poll2-controls" class="stack" style="gap: 0.7vh;"></div>
+            </div>
+
+            <div class="poll-panel fill-yellow anim-item d3" style="border-color: var(--yellow);">
+              <div class="poll-header">
+                <h3 style="color: var(--text-dark);">Anjuran Waktu Sehat Anak</h3>
+              </div>
+              <div class="doughnut-wrap">
+                <svg viewBox="0 0 180 180" width="180" height="180" aria-label="Anjuran Waktu Sehat Anak">
+                  <!-- Circumference = 2 * pi * 60 = 376.99 -->
+                  <circle cx="90" cy="90" r="60" fill="none" stroke="#e2e8f0" stroke-width="28" />
+                  <!-- 45% Main di Alam = 169.65 -->
+                  <circle cx="90" cy="90" r="60" fill="none" stroke="#22a956" stroke-width="28"
+                    stroke-dasharray="169.65 376.99" stroke-dashoffset="0" transform="rotate(-90 90 90)" />
+                  <!-- 40% Belajar & Mengaji = 150.80 -->
+                  <circle cx="90" cy="90" r="60" fill="none" stroke="#0ea5e9" stroke-width="28"
+                    stroke-dasharray="150.80 376.99" stroke-dashoffset="-169.65" transform="rotate(-90 90 90)" />
+                  <!-- 15% Layar Digital = 56.55 -->
+                  <circle cx="90" cy="90" r="60" fill="none" stroke="#f97316" stroke-width="28"
+                    stroke-dasharray="56.55 376.99" stroke-dashoffset="-320.45" transform="rotate(-90 90 90)" />
+                  <text x="90" y="95" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="18" font-weight="700" fill="#1e293b">100%</text>
+                </svg>
+                <div class="legend-list">
+                  <div class="legend-item"><span class="legend-dot" style="background:#22a956;"></span>45% Main di Alam</div>
+                  <div class="legend-item"><span class="legend-dot" style="background:#0ea5e9;"></span>40% Belajar &amp; Mengaji</div>
+                  <div class="legend-item"><span class="legend-dot" style="background:#f97316;"></span>15% Layar Digital</div>
+                </div>
+              </div>
+              <div class="code-block" style="background: var(--orange); justify-content: center; text-align: center;">
+                Angkat Tangan! Siapa Mau Coba AI &amp; VR?
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: BIJAK TEKNOLOGI -->
+      <section class="slide bg-green" data-title="3 Aturan Anak Bijak Teknologi">
+        <div class="bubble b1" style="background: var(--green-bright);"></div>
+        <div class="bubble b2" style="background: var(--yellow);"></div>
+        <div class="bubble b3" style="background: var(--blue);"></div>
+        <div class="slide-content">
+          <div class="slide-header anim-item d1">
+            <div class="badge" style="background: var(--green-bright);">PESAN AYAH AKMAL</div>
+            <h2 class="slide-title" style="color: var(--green-dark);">3 Aturan Anak Hebat &amp; Bijak Teknologi!</h2>
+          </div>
+          <div class="grid-2">
+            <div class="stack">
+              <div class="card border-green anim-item d1">
+                <h3>1. Gunakan untuk Belajar &amp; Kebaikan</h3>
+                <p>Cari ilmu baru, mengaji, &amp; berkarya — bukan main terus!</p>
+              </div>
+              <div class="card border-blue anim-item d2">
+                <h3>2. Jaga Mata &amp; Atur Waktu</h3>
+                <p>Ingat istirahat, main di alam, &amp; berkumpul bersama keluarga!</p>
+              </div>
+              <div class="card fill-yellow border-orange anim-item d3">
+                <h3>3. Akhlak Mulia Tetap Nomor 1!</h3>
+                <p><strong>Quran &bull; Akhlaq &bull; Bisnis</strong> — Jadilah anak soleh yang pintar IT!</p>
+              </div>
+            </div>
+            <div class="img-frame anim-item d2" style="border-color: var(--green-bright);">
+              <img src="assets/images/bijak_teknologi.jpg" alt="Anak-anak bermain di alam dengan seimbang" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: PENUTUP -->
+      <section class="slide bg-cream" data-title="Terima Kasih & Tanya Jawab">
+        <div class="bubble b1" style="background: var(--green-bright);"></div>
+        <div class="bubble b2" style="background: var(--yellow);"></div>
+        <div class="bubble b3" style="background: var(--blue);"></div>
+        <div class="slide-content">
+          <div class="grid-2">
+            <div class="img-frame anim-item d1" style="border-color: var(--green-bright);">
+              <img src="assets/images/hero_cover.jpg" alt="Terima kasih SD Alam Asahan" />
+            </div>
+            <div class="card border-yellow anim-item d2" style="display:flex; flex-direction:column; justify-content:center; gap:2vh; text-align:center; padding: 3vh 2.5vw;">
+              <h2 class="cover-title" style="font-size: clamp(28px,3.4vw,48px);">Terima Kasih<br/>Adik-Adik Hebat!</h2>
+              <p style="font-family: var(--font-head); font-size: clamp(18px,2vw,28px); color: var(--orange);">
+                Ada yang mau bertanya?<br/>Siapa yang bercita-cita jadi Ahli Komputer &amp; AI?
+              </p>
+              <div class="card fill-green border-green" style="box-shadow:none;">
+                <div class="speaker-name" style="font-size: clamp(18px,1.9vw,26px);">Ayah Akmal Nasution, M.Kom</div>
+                <div style="font-size: clamp(13px,1.3vw,18px); font-weight:700; color:var(--text-muted);">
+                  Parents Teaching Day &bull; SD Alam Asahan
+                </div>
+              </div>
+              <button class="btn-mini accent" style="align-self:center; padding: 1vh 2vw; font-size: clamp(14px,1.3vw,18px);" onclick="launchConfetti()">
+                Rayakan Tepuk Tangan!
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Floating Presenter Controls -->
+  <nav class="controls" aria-label="Kontrol Presentasi">
+    <button class="ctrl-btn" id="prev-btn" onclick="prevSlide()">&#9664; Sebelumnya</button>
+    <span class="slide-counter" id="slide-counter">1 / 12</span>
+    <button class="ctrl-btn" id="next-btn" onclick="nextSlide()">Lanjut &#9654;</button>
+    <button class="ctrl-btn" onclick="toggleOverview()" title="Daftar Slide (G)">Slide</button>
+    <button class="ctrl-btn" onclick="toggleFullscreen()" title="Layar Penuh (F)">Layar Penuh</button>
+    <button class="ctrl-btn" onclick="launchConfetti()" title="Konfeti">🎉</button>
+  </nav>
+
+  <!-- Overview Modal -->
+  <div class="overview-modal" id="overview-modal" onclick="if(event.target===this) toggleOverview()">
+    <div class="overview-grid" id="overview-grid"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
